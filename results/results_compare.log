@@ -1,0 +1,5 @@
+алгоритм          Precision   Recall       F1      FPR  ROC-AUC
+IsolationForest       0.042    0.001    0.002    0.019    0.857   {'BENIGN': 0.0188, 'BruteForce': 0.0017, 'DoS-SYN': 0.0, 'LateralMovement': 0.5, 'PortScan': 0.001}
+LOF                   0.971    0.975    0.973    0.023    0.986   {'BENIGN': 0.0226, 'BruteForce': 0.0091, 'DoS-SYN': 1.0, 'LateralMovement': 0.5111, 'PortScan': 1.0}
+OneClassSVM           0.973    0.985    0.979    0.022    0.993   {'BENIGN': 0.0216, 'BruteForce': 0.4107, 'DoS-SYN': 1.0, 'LateralMovement': 0.5, 'PortScan': 1.0}
+Autoencoder           0.973    0.989    0.981    0.021    0.989   {'BENIGN': 0.0213, 'BruteForce': 0.5948, 'DoS-SYN': 1.0, 'LateralMovement': 0.5, 'PortScan': 1.0}

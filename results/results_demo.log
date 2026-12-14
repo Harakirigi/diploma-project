@@ -1,0 +1,30 @@
+PCAP: results\sample.pcap (20000 пакетов)
+[     150.1] HIGH     port_scan            external:45.33.12.7 -> gateway: 15 уникальных целей за 10 с (порты 45..1013)
+[     150.1] MEDIUM   anomalous_flow       external:45.33.12.7 -> gateway:218: 13 аномальных потоков за 10 с (5% потоков ребра); пример: 1/1 пакетов, 60/54 байт, 0.01 с
+[     177.9] HIGH     brute_force          external:185.220.101.5 -> gateway: 10 отказов авторизации (POST /api/login) за 30 с
+[     176.7] MEDIUM   anomalous_flow       gateway -> auth:8000: 8 аномальных потоков за 10 с (5% потоков ребра); пример: 6/3 пакетов, 640/753 байт, 0.01 с
+[     180.4] MEDIUM   anomalous_flow       external:185.220.101.5 -> gateway:8080: 22 аномальных потоков за 10 с (8% потоков ребра); пример: 6/3 пакетов, 752/1114 байт, 0.08 с
+[     206.8] MEDIUM   anomalous_flow       gateway -> auth:8000: 38 аномальных потоков за 10 с (21% потоков ребра); пример: 6/3 пакетов, 640/597 байт, 0.01 с
+[     210.7] MEDIUM   anomalous_flow       external:185.220.101.5 -> gateway:8080: 39 аномальных потоков за 10 с (14% потоков ребра); пример: 6/3 пакетов, 752/1058 байт, 0.17 с
+[     225.1] CRITICAL syn_flood            external -> gateway: 200 полуоткрытых соединений за 5 с от 200 источников
+[     245.6] MEDIUM   anomalous_flow       external:203.0.113.141 -> gateway:8080: 1765 аномальных потоков за 10 с (35% потоков ребра); пример: 6/3 пакетов, 753/838 байт, 0.31 с
+[     245.7] MEDIUM   anomalous_flow       orders -> payments:8000: 3 аномальных потоков за 10 с (8% потоков ребра); пример: 6/3 пакетов, 645/507 байт, 0.17 с
+[     246.3] MEDIUM   anomalous_flow       gateway -> orders:8000: 6 аномальных потоков за 10 с (5% потоков ребра); пример: 6/3 пакетов, 643/1095 байт, 0.25 с
+[     250.2] HIGH     latency_degradation  external -> gateway: p95 задержки 292 мс при норме 94 мс (порог 282 мс). Вероятный источник: payments
+[     250.2] HIGH     latency_degradation  orders -> payments: p95 задержки 325 мс при норме 45 мс (порог 135 мс). Вероятный источник: payments
+[     250.2] HIGH     latency_degradation  gateway -> orders: p95 задержки 331 мс при норме 68 мс (порог 205 мс). Вероятный источник: payments
+[     277.8] MEDIUM   anomalous_flow       external:203.0.113.225 -> gateway:8080: 27 аномальных потоков за 10 с (11% потоков ребра); пример: 6/4 пакетов, 752/1919 байт, 0.07 с
+[     277.8] MEDIUM   anomalous_flow       gateway -> orders:8000: 26 аномальных потоков за 10 с (29% потоков ребра); пример: 6/3 пакетов, 642/1373 байт, 0.02 с
+[     280.2] HIGH     latency_degradation  external -> gateway: p95 задержки 316 мс при норме 94 мс (порог 282 мс). Вероятный источник: payments
+[     280.2] HIGH     latency_degradation  orders -> payments: p95 задержки 349 мс при норме 45 мс (порог 135 мс). Вероятный источник: payments
+[     280.2] HIGH     latency_degradation  gateway -> orders: p95 задержки 364 мс при норме 68 мс (порог 205 мс). Вероятный источник: payments
+[     285.0] CRITICAL lateral_movement     catalog -> payments: новое взаимодействие catalog -> payments:8000, отсутствующее в базовом графе
+[     285.2] CRITICAL lateral_movement     catalog -> users: новое взаимодействие catalog -> users:8000, отсутствующее в базовом графе
+[     286.2] MEDIUM   anomalous_flow       catalog -> payments:8000: 3 аномальных потоков за 10 с (100% потоков ребра); пример: 6/274 пакетов, 616/410885 байт, 0.04 с
+[     288.1] MEDIUM   anomalous_flow       catalog -> users:8000: 3 аномальных потоков за 10 с (100% потоков ребра); пример: 6/154 пакетов, 604/229508 байт, 0.01 с
+
+Пакетов 371340, потоков 51550, HTTP 20554, скорость 128407 пак/с
+Инцидентов обнаружено: 5/5, ложных алертов: 0
+ML: P=0.9732 R=0.9906 F1=0.9818 FPR=0.0215 (вне perf-инцидента 0.005) AUC=0.99
+Отчёт: results\report.md
+Графики: results\figures\timeline.png, results\figures\latency_p95.png, results\figures\ml_scores.png

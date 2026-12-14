@@ -1,0 +1,326 @@
+{
+  "runs": [
+    {
+      "seed": 7,
+      "algorithm": "IsolationForest",
+      "precision": 0.0412,
+      "recall": 0.0011,
+      "f1": 0.0021,
+      "fpr": 0.02,
+      "roc_auc": 0.8417,
+      "recall_by_label": {
+        "BENIGN": 0.02,
+        "PortScan": 0.001,
+        "BruteForce": 0.0,
+        "DoS-SYN": 0.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 97030
+    },
+    {
+      "seed": 7,
+      "algorithm": "LOF",
+      "precision": 0.9713,
+      "recall": 0.9741,
+      "f1": 0.9727,
+      "fpr": 0.0226,
+      "roc_auc": 0.9853,
+      "recall_by_label": {
+        "BENIGN": 0.0226,
+        "PortScan": 1.0,
+        "BruteForce": 0.0049,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 1,
+      "pps": 106755
+    },
+    {
+      "seed": 7,
+      "algorithm": "OneClassSVM",
+      "precision": 0.9732,
+      "recall": 0.9842,
+      "f1": 0.9787,
+      "fpr": 0.0213,
+      "roc_auc": 0.9928,
+      "recall_by_label": {
+        "BENIGN": 0.0213,
+        "PortScan": 1.0,
+        "BruteForce": 0.4063,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 168490
+    },
+    {
+      "seed": 7,
+      "algorithm": "Autoencoder",
+      "precision": 0.9732,
+      "recall": 0.9906,
+      "f1": 0.9818,
+      "fpr": 0.0215,
+      "roc_auc": 0.99,
+      "recall_by_label": {
+        "BENIGN": 0.0215,
+        "PortScan": 1.0,
+        "BruteForce": 0.6642,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 104788
+    },
+    {
+      "seed": 11,
+      "algorithm": "IsolationForest",
+      "precision": 0.0429,
+      "recall": 0.001,
+      "f1": 0.002,
+      "fpr": 0.0176,
+      "roc_auc": 0.8682,
+      "recall_by_label": {
+        "BENIGN": 0.0176,
+        "PortScan": 0.001,
+        "BruteForce": 0.0025,
+        "DoS-SYN": 0.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 84007
+    },
+    {
+      "seed": 11,
+      "algorithm": "LOF",
+      "precision": 0.9719,
+      "recall": 0.975,
+      "f1": 0.9734,
+      "fpr": 0.0216,
+      "roc_auc": 0.9853,
+      "recall_by_label": {
+        "BENIGN": 0.0216,
+        "PortScan": 1.0,
+        "BruteForce": 0.0198,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 84693
+    },
+    {
+      "seed": 11,
+      "algorithm": "OneClassSVM",
+      "precision": 0.9746,
+      "recall": 0.9832,
+      "f1": 0.9789,
+      "fpr": 0.0196,
+      "roc_auc": 0.9923,
+      "recall_by_label": {
+        "BENIGN": 0.0196,
+        "PortScan": 1.0,
+        "BruteForce": 0.3556,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 145881
+    },
+    {
+      "seed": 11,
+      "algorithm": "Autoencoder",
+      "precision": 0.9761,
+      "recall": 0.9883,
+      "f1": 0.9821,
+      "fpr": 0.0186,
+      "roc_auc": 0.9906,
+      "recall_by_label": {
+        "BENIGN": 0.0186,
+        "PortScan": 1.0,
+        "BruteForce": 0.5605,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 102716
+    },
+    {
+      "seed": 23,
+      "algorithm": "IsolationForest",
+      "precision": 0.041,
+      "recall": 0.001,
+      "f1": 0.002,
+      "fpr": 0.0188,
+      "roc_auc": 0.8595,
+      "recall_by_label": {
+        "BENIGN": 0.0188,
+        "PortScan": 0.001,
+        "BruteForce": 0.0025,
+        "DoS-SYN": 0.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 80876
+    },
+    {
+      "seed": 23,
+      "algorithm": "LOF",
+      "precision": 0.9697,
+      "recall": 0.9748,
+      "f1": 0.9722,
+      "fpr": 0.0236,
+      "roc_auc": 0.9864,
+      "recall_by_label": {
+        "BENIGN": 0.0236,
+        "PortScan": 1.0,
+        "BruteForce": 0.0025,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5333
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 79191
+    },
+    {
+      "seed": 23,
+      "algorithm": "OneClassSVM",
+      "precision": 0.9696,
+      "recall": 0.9861,
+      "f1": 0.9778,
+      "fpr": 0.024,
+      "roc_auc": 0.9936,
+      "recall_by_label": {
+        "BENIGN": 0.024,
+        "PortScan": 1.0,
+        "BruteForce": 0.4701,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 151346
+    },
+    {
+      "seed": 23,
+      "algorithm": "Autoencoder",
+      "precision": 0.9698,
+      "recall": 0.9883,
+      "f1": 0.979,
+      "fpr": 0.0239,
+      "roc_auc": 0.9865,
+      "recall_by_label": {
+        "BENIGN": 0.0239,
+        "PortScan": 1.0,
+        "BruteForce": 0.5597,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5
+      },
+      "events_detected": "5/5",
+      "false_alerts": 0,
+      "pps": 119474
+    }
+  ],
+  "summary": [
+    {
+      "algorithm": "IsolationForest",
+      "runs": 3,
+      "precision": 0.0417,
+      "precision_std": 0.0009,
+      "recall": 0.001,
+      "recall_std": 0.0,
+      "f1": 0.002,
+      "f1_std": 0.0,
+      "fpr": 0.0188,
+      "fpr_std": 0.001,
+      "roc_auc": 0.8565,
+      "roc_auc_std": 0.011,
+      "pps": 87304.3333,
+      "pps_std": 6994.8664,
+      "recall_by_label": {
+        "BENIGN": 0.0188,
+        "BruteForce": 0.0017,
+        "DoS-SYN": 0.0,
+        "LateralMovement": 0.5,
+        "PortScan": 0.001
+      }
+    },
+    {
+      "algorithm": "LOF",
+      "runs": 3,
+      "precision": 0.971,
+      "precision_std": 0.0009,
+      "recall": 0.9746,
+      "recall_std": 0.0004,
+      "f1": 0.9728,
+      "f1_std": 0.0005,
+      "fpr": 0.0226,
+      "fpr_std": 0.0008,
+      "roc_auc": 0.9857,
+      "roc_auc_std": 0.0005,
+      "pps": 90213.0,
+      "pps_std": 11910.6766,
+      "recall_by_label": {
+        "BENIGN": 0.0226,
+        "BruteForce": 0.0091,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5111,
+        "PortScan": 1.0
+      }
+    },
+    {
+      "algorithm": "OneClassSVM",
+      "runs": 3,
+      "precision": 0.9725,
+      "precision_std": 0.0021,
+      "recall": 0.9845,
+      "recall_std": 0.0012,
+      "f1": 0.9785,
+      "f1_std": 0.0005,
+      "fpr": 0.0216,
+      "fpr_std": 0.0018,
+      "roc_auc": 0.9929,
+      "roc_auc_std": 0.0005,
+      "pps": 155239.0,
+      "pps_std": 9631.8329,
+      "recall_by_label": {
+        "BENIGN": 0.0216,
+        "BruteForce": 0.4107,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5,
+        "PortScan": 1.0
+      }
+    },
+    {
+      "algorithm": "Autoencoder",
+      "runs": 3,
+      "precision": 0.973,
+      "precision_std": 0.0026,
+      "recall": 0.9891,
+      "recall_std": 0.0011,
+      "f1": 0.981,
+      "f1_std": 0.0014,
+      "fpr": 0.0213,
+      "fpr_std": 0.0022,
+      "roc_auc": 0.989,
+      "roc_auc_std": 0.0018,
+      "pps": 108992.6667,
+      "pps_std": 7459.5378,
+      "recall_by_label": {
+        "BENIGN": 0.0213,
+        "BruteForce": 0.5948,
+        "DoS-SYN": 1.0,
+        "LateralMovement": 0.5,
+        "PortScan": 1.0
+      }
+    }
+  ]
+}

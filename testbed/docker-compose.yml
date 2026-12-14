@@ -1,0 +1,76 @@
+# Стенд: интернет-магазин из 6 микросервисов + NetScope-агент + Prometheus + Grafana.
+#   docker compose up -d --build
+#   docker compose run --rm loadgen normal --rps 20 --seconds 600     # нормальная нагрузка
+#   docker compose run --rm loadgen bruteforce --seconds 30           # атака: подбор пароля
+#   docker compose run --rm loadgen scan --host gateway               # атака: сканирование портов
+#   curl -X POST "localhost:8080/chaos?latency_ms=250&seconds=30"      # (через gateway) деградация
+#   API NetScope: http://localhost:9100/api/alerts  Grafana: http://localhost:3000
+x-svc: &svc
+  build: ./service
+  restart: unless-stopped
+
+networks:
+  mesh:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-netscope   # интерфейс, который слушает агент
+    ipam:
+      config:
+        - subnet: 10.0.1.0/24
+          gateway: 10.0.1.1
+
+services:
+  gateway:
+    <<: *svc
+    environment:
+      SERVICE_NAME: gateway
+      LATENCY_MS: 2
+      ROUTES: "api/catalog=catalog:8000;api/login=auth:8000;api/orders=auth:8000,orders:8000"
+    ports: ["8080:8000"]
+    networks: {mesh: {ipv4_address: 10.0.1.10}}
+  auth:
+    <<: *svc
+    environment: {SERVICE_NAME: auth, LATENCY_MS: 8}
+    networks: {mesh: {ipv4_address: 10.0.1.11}}
+  catalog:
+    <<: *svc
+    environment: {SERVICE_NAME: catalog, LATENCY_MS: 6}
+    networks: {mesh: {ipv4_address: 10.0.1.12}}
+  orders:
+    <<: *svc
+    environment: {SERVICE_NAME: orders, LATENCY_MS: 12, ERROR_RATE: 0.003, DOWNSTREAMS: "users:8000,payments:8000"}
+    networks: {mesh: {ipv4_address: 10.0.1.13}}
+  payments:
+    <<: *svc
+    environment: {SERVICE_NAME: payments, LATENCY_MS: 25, ERROR_RATE: 0.01}
+    networks: {mesh: {ipv4_address: 10.0.1.14}}
+  users:
+    <<: *svc
+    environment: {SERVICE_NAME: users, LATENCY_MS: 5}
+    networks: {mesh: {ipv4_address: 10.0.1.15}}
+
+  netscope:
+    build:
+      context: ..
+      dockerfile: testbed/netscope.Dockerfile
+    network_mode: host               # нужен доступ к интерфейсу bridge-сети
+    cap_add: [NET_RAW, NET_ADMIN]
+    command: ["live", "--iface", "br-netscope", "--services", "/app/configs/services.testbed.json",
+              "--learning", "120", "--port", "9100"]
+    depends_on: [gateway]
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+    networks: {mesh: {ipv4_address: 10.0.1.30}}
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment: {GF_AUTH_ANONYMOUS_ENABLED: "true", GF_AUTH_ANONYMOUS_ORG_ROLE: Admin}
+    ports: ["3000:3000"]
+    networks: {mesh: {ipv4_address: 10.0.1.31}}
+
+  loadgen:
+    build: ./tools
+    profiles: ["tools"]
+    networks: {mesh: {ipv4_address: 10.0.1.40}}
